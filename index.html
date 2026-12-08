@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>平常心象 · 庞学平书法作品展｜邀请函</title>
+  <title>平常心象 · 庞学平书法作品展｜有声邀请函</title>
   <meta name="description" content="2026.12.15–2027.01.15｜洛阳·白马寺释源美术馆｜12月15日上午09:45洒净开幕，恭候莅临。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://myy2024.github.io/zhanxun/" />
-  <meta property="og:title" content="平常心象 · 庞学平书法作品展｜邀请函" />
+  <meta property="og:title" content="平常心象 · 庞学平书法作品展｜有声邀请函" />
   <meta property="og:description" content="2026.12.15–2027.01.15｜洛阳·白马寺释源美术馆｜12月15日上午09:45洒净开幕，恭候莅临。" />
   <meta property="og:image" content="https://myy2024.github.io/zhanxun/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="平常心象 · 庞学平书法作品展｜邀请函" />
+  <meta name="twitter:title" content="平常心象 · 庞学平书法作品展｜有声邀请函" />
   <meta name="twitter:description" content="2026.12.15–2027.01.15｜洛阳·白马寺释源美术馆｜12月15日上午09:45洒净开幕，恭候莅临。" />
   <meta name="twitter:image" content="https://myy2024.github.io/zhanxun/og-cover.jpg" />
   <meta name="theme-color" content="#FAF8F3" />
@@ -31,8 +31,7 @@
       --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", Georgia, serif;
       --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
       --shadow-scroll: 0 20px 60px rgba(28, 27, 25, 0.08), 0 2px 12px rgba(28, 27, 25, 0.04);
-      --shadow-frame: 0 12px 32px rgba(28, 27, 25, 0.09);
-      --radius: 12px;
+      --shadow-frame: 0 12px 32px rgba(28, 27, 25, 0.10);
     }
 
     * {
@@ -72,7 +71,7 @@
 
     @media (min-width: 520px) {
       body {
-        padding: 28px 16px 48px;
+        padding: 28px 16px 56px;
       }
       .scroll-shell {
         border-radius: 6px;
@@ -80,16 +79,105 @@
       }
     }
 
+    /* Floating Music Toggle */
+    .music-fab {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 12px 0 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(217, 119, 25, 0.35);
+      background: rgba(250, 248, 243, 0.90);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--ink);
+      font-size: 12px;
+      font-family: var(--serif);
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(28, 27, 25, 0.10);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .music-fab:active {
+      transform: scale(0.95);
+    }
+
+    .music-disc {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--zen-orange);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .music-fab.playing .music-disc {
+      animation: spinSlow 7s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Floating Auto-Play Status Pill */
+    .play-pill {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(80px);
+      z-index: 88;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(28, 27, 25, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .play-pill.visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .play-pill button {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: transparent;
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
     /* Animations */
     @keyframes fadeRise {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { box-shadow: 0 6px 20px rgba(217, 119, 25, 0.26); }
+      50% { box-shadow: 0 8px 28px rgba(217, 119, 25, 0.44); }
     }
 
     .reveal {
@@ -98,21 +186,111 @@
     }
     .delay-1 { animation-delay: 0.10s; }
     .delay-2 { animation-delay: 0.22s; }
-    .delay-3 { animation-delay: 0.36s; }
-    .delay-4 { animation-delay: 0.50s; }
+    .delay-3 { animation-delay: 0.34s; }
 
     @media (prefers-reduced-motion: reduce) {
-      .reveal {
-        opacity: 1;
-        animation: none;
-      }
+      .reveal { opacity: 1; animation: none; }
+      .music-fab.playing .music-disc { animation: none; }
     }
 
-    /* Section 1: Hero */
+    /* Section 0: Direct Poster Cover (Opening Screen) */
+    .cover-stage {
+      min-height: 100svh;
+      padding: 20px 20px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--paper) 100%);
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+
+    .cover-kicker {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-right: 78px; /* 避让右上角音乐悬浮按钮 */
+    }
+
+    .kicker-text {
+      font-size: 11px;
+      letter-spacing: 0.20em;
+      color: var(--ink-light);
+      text-transform: uppercase;
+    }
+
+    .cover-frame {
+      width: 100%;
+      background: #FFFFFF;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(28, 27, 25, 0.08);
+      box-shadow: var(--shadow-frame);
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .cover-frame:active {
+      transform: scale(0.99);
+    }
+
+    .cover-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 3px;
+    }
+
+    .cover-cta-wrap {
+      width: 100%;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .btn-start {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: none;
+      background: var(--zen-orange);
+      color: #FFFFFF;
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      cursor: pointer;
+      animation: gentlePulse 2.8s ease-in-out infinite;
+      transition: background-color 0.2s ease, transform 0.12s ease;
+    }
+
+    .btn-start:hover {
+      background: var(--zen-orange-dark);
+    }
+
+    .btn-start:active {
+      transform: scale(0.985);
+    }
+
+    .cover-hint {
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: var(--ink-light);
+      letter-spacing: 0.08em;
+    }
+
+    /* Section 1: Ink Scroll Title Banner */
     .hero {
       position: relative;
-      min-height: 620px;
-      padding: 24px 24px 32px;
+      min-height: 520px;
+      padding: 28px 24px 32px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -128,42 +306,10 @@
       background-size: auto 104%;
       background-position: left center;
       background-repeat: no-repeat;
-      opacity: 0.42;
+      opacity: 0.38;
       pointer-events: none;
       mask-image: linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 28%, rgba(0,0,0,0) 56%);
       -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 28%, rgba(0,0,0,0) 56%);
-    }
-
-    .hero-top {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 16px;
-      border-bottom: 1px solid rgba(28, 27, 25, 0.08);
-    }
-
-    .hero-kicker {
-      font-size: 11px;
-      letter-spacing: 0.22em;
-      color: var(--ink-light);
-      text-transform: uppercase;
-      font-weight: 500;
-    }
-
-    .year-seal {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 3px 9px;
-      border: 1px solid var(--line-orange);
-      border-radius: 2px;
-      color: var(--zen-orange);
-      font-family: var(--serif);
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      background: rgba(255, 255, 255, 0.72);
     }
 
     .hero-stage {
@@ -173,8 +319,8 @@
       justify-content: flex-end;
       align-items: flex-start;
       gap: 14px;
-      padding: 38px 6px 32px;
-      min-height: 410px;
+      padding: 28px 6px 24px;
+      min-height: 360px;
     }
 
     .hero-seals {
@@ -182,7 +328,7 @@
       flex-direction: column;
       gap: 10px;
       align-self: flex-end;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       margin-right: 4px;
     }
 
@@ -205,7 +351,7 @@
       writing-mode: vertical-rl;
       text-orientation: upright;
       font-family: var(--serif);
-      font-size: 58px;
+      font-size: 56px;
       font-weight: 400;
       line-height: 1.1;
       letter-spacing: 0.24em;
@@ -232,7 +378,7 @@
     .hero-footer {
       position: relative;
       z-index: 2;
-      padding-top: 18px;
+      padding-top: 16px;
       border-top: 1px solid rgba(28, 27, 25, 0.08);
       display: flex;
       flex-direction: column;
@@ -292,7 +438,7 @@
       text-transform: uppercase;
     }
 
-    /* Section 2: Opening Ceremony */
+    /* Opening Card */
     .opening-card {
       background: var(--paper-card);
       border: 1px solid var(--line);
@@ -373,9 +519,7 @@
       text-decoration: none;
     }
 
-    .btn:active {
-      transform: scale(0.985);
-    }
+    .btn:active { transform: scale(0.985); }
 
     .btn-primary {
       background-color: var(--zen-orange);
@@ -383,10 +527,7 @@
       width: 100%;
       box-shadow: 0 4px 14px rgba(217, 119, 25, 0.22);
     }
-
-    .btn-primary:hover {
-      background-color: var(--zen-orange-dark);
-    }
+    .btn-primary:hover { background-color: var(--zen-orange-dark); }
 
     .btn-outline {
       background-color: var(--paper-card);
@@ -394,7 +535,6 @@
       border-color: rgba(28, 27, 25, 0.16);
       width: 100%;
     }
-
     .btn-outline:hover {
       border-color: var(--zen-orange);
       color: var(--zen-orange-dark);
@@ -407,18 +547,11 @@
       border-color: rgba(28, 27, 25, 0.08);
       width: 100%;
     }
+    .btn-soft:hover { background-color: #ECE6DA; }
 
-    .btn-soft:hover {
-      background-color: #ECE6DA;
-    }
+    .btn-icon { width: 16px; height: 16px; flex-shrink: 0; }
 
-    .btn-icon {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-    }
-
-    /* Section 3: Exhibition Details */
+    /* Exhibition Details */
     .info-list {
       margin: 0;
       padding: 0;
@@ -455,37 +588,88 @@
       margin-top: 20px;
     }
 
-    /* Section 4: Poster Showcase */
-    .poster-frame {
+    /* Works Gallery */
+    .works-list {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .work-card {
       background: #FFFFFF;
-      padding: 12px;
-      border-radius: 8px;
       border: 1px solid rgba(28, 27, 25, 0.08);
-      box-shadow: var(--shadow-frame);
+      border-radius: 6px;
+      padding: 12px 12px 14px;
+      box-shadow: 0 8px 24px rgba(28, 27, 25, 0.06);
       cursor: zoom-in;
       transition: transform 0.25s ease;
     }
 
-    .poster-frame:hover {
-      transform: translateY(-2px);
-    }
+    .work-card:active { transform: scale(0.99); }
 
-    .poster-frame img {
+    .work-card img {
       display: block;
       width: 100%;
       height: auto;
       border-radius: 3px;
+      background: #F6F3EC;
     }
 
-    .poster-caption {
-      margin: 12px 0 0;
-      text-align: center;
-      font-size: 12px;
-      color: var(--ink-light);
+    .work-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(28, 27, 25, 0.07);
+    }
+
+    .work-title {
+      font-family: var(--serif);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
       letter-spacing: 0.08em;
     }
 
-    /* Section 5: Share Toolkit */
+    .work-num {
+      font-family: var(--serif);
+      font-size: 11px;
+      color: var(--zen-orange);
+      border: 1px solid var(--line-orange);
+      border-radius: 2px;
+      padding: 1px 6px;
+      flex-shrink: 0;
+    }
+
+    .lightbox-nav {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(28, 27, 25, 0.78);
+      color: #FFFFFF;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+    }
+
+    .lightbox-nav button {
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: transparent;
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* Share Toolkit */
     .share-quote {
       margin: 0 0 18px;
       padding: 14px 16px;
@@ -506,7 +690,7 @@
 
     /* Footer */
     .site-footer {
-      padding: 36px 24px 44px;
+      padding: 36px 24px 72px;
       text-align: center;
       background: linear-gradient(to bottom, transparent, rgba(239, 236, 228, 0.45));
     }
@@ -548,9 +732,7 @@
       padding: 20px;
     }
 
-    .overlay.open {
-      display: flex;
-    }
+    .overlay.open { display: flex; }
 
     .lightbox-img {
       max-width: 100%;
@@ -577,10 +759,7 @@
       justify-content: center;
     }
 
-    .sheet-overlay {
-      align-items: flex-end;
-      padding: 0;
-    }
+    .sheet-overlay { align-items: flex-end; padding: 0; }
 
     .sheet {
       width: 100%;
@@ -607,13 +786,8 @@
       text-align: center;
     }
 
-    .sheet-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .sheet-actions { display: flex; flex-direction: column; gap: 10px; }
 
-    /* Share Card Modal */
     .share-card-box {
       width: 100%;
       max-width: 380px;
@@ -640,7 +814,6 @@
       color: var(--ink-muted);
     }
 
-    /* WeChat Share Guide */
     .wx-guide {
       position: fixed;
       inset: 0;
@@ -653,9 +826,7 @@
       color: #FFFFFF;
     }
 
-    .wx-guide.open {
-      display: flex;
-    }
+    .wx-guide.open { display: flex; }
 
     .wx-arrow {
       font-size: 32px;
@@ -680,11 +851,10 @@
       color: rgba(255, 255, 255, 0.72);
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 34px;
+      bottom: 72px;
       transform: translateX(-50%) translateY(16px);
       z-index: 200;
       background: rgba(28, 27, 25, 0.92);
@@ -709,20 +879,54 @@
   </style>
 </head>
 <body>
-  <!-- 微信/社交爬虫首图兼容 -->
-  <img src="./og-cover.jpg" alt="平常心象 庞学平书法作品展" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;" aria-hidden="true" />
+  <!-- 微信/社交抓取兼容封面首图 (300x300) -->
+  <img src="./og-cover.jpg" alt="平常心象 庞学平书法作品展" style="position:fixed;left:-9999px;top:0;width:300px;height:300px;opacity:0;pointer-events:none;" aria-hidden="true" />
+
+  <!-- 右上角禅意古琴配乐开关 -->
+  <button type="button" class="music-fab" id="musicFab" aria-label="开启或暂停禅意背景音乐">
+    <span class="music-disc" aria-hidden="true">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+      </svg>
+    </span>
+    <span id="musicLabel">禅乐</span>
+  </button>
+
+  <!-- 底部循序浏览状态胶囊 -->
+  <div class="play-pill" id="playPill">
+    <span id="playPillText">循序赏展中</span>
+    <button type="button" id="playPillBtn">暂停</button>
+  </div>
 
   <main class="scroll-shell">
-    <!-- 第一屏：立轴禅意首屏 -->
-    <header class="hero">
-      <div class="hero-ink-bg" aria-hidden="true"></div>
-
-      <div class="hero-top reveal">
-        <span class="hero-kicker">EXHIBITION INVITATION</span>
-        <span class="year-seal">二〇二六</span>
+    <!-- 开篇第一屏：完整海报封面 + 一键有声开启 -->
+    <section class="cover-stage" id="secCover" aria-label="展览封面">
+      <div class="cover-kicker reveal">
+        <span class="kicker-text">EXHIBITION INVITATION · 2026</span>
       </div>
 
-      <div class="hero-stage reveal delay-1">
+      <div class="cover-frame reveal delay-1" id="coverFrame" role="button" tabindex="0" aria-label="点击封面开启有声赏展">
+        <img src="./poster.jpg" alt="平常心象 庞学平书法作品展 官方邀请函封面" id="posterImg" />
+      </div>
+
+      <div class="cover-cta-wrap reveal delay-2">
+        <button type="button" class="btn-start" id="btnStartShow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+          </svg>
+          轻触开启 · 有声赏展
+        </button>
+        <p class="cover-hint">开启东方五声禅意配乐 · 自动循序浏览展讯</p>
+      </div>
+    </section>
+
+    <!-- 第二屏：水墨立轴题签 -->
+    <header class="hero" id="secHero">
+      <div class="hero-ink-bg" aria-hidden="true"></div>
+
+      <div class="hero-stage">
         <div class="hero-seals" aria-label="邀请函">
           <span class="round-seal">邀</span>
           <span class="round-seal">請</span>
@@ -732,17 +936,17 @@
         <div class="hero-subtitle-bar">龐學平書法作品展</div>
       </div>
 
-      <div class="hero-footer reveal delay-2">
+      <div class="hero-footer">
         <div class="hero-dates">2026.12.15 — 2027.01.15</div>
         <div class="hero-venue">洛阳 · 白马寺释源美术馆</div>
       </div>
     </header>
 
-    <!-- 第二屏：洒净开幕与日程提醒 -->
-    <section class="section reveal delay-2" aria-labelledby="sec-opening">
+    <!-- 第三屏：洒净开幕与日程提醒 -->
+    <section class="section" id="secOpening" aria-labelledby="sec-opening-title">
       <div class="section-head">
         <span class="section-accent" aria-hidden="true"></span>
-        <h2 class="section-title" id="sec-opening">洒净开幕</h2>
+        <h2 class="section-title" id="sec-opening-title">洒净开幕</h2>
         <span class="section-en">OPENING</span>
       </div>
 
@@ -768,11 +972,11 @@
       </div>
     </section>
 
-    <!-- 第三屏：展讯详情与到访指引 -->
-    <section class="section reveal delay-3" aria-labelledby="sec-info">
+    <!-- 第四屏：展讯详情与到访指引 -->
+    <section class="section" id="secInfo" aria-labelledby="sec-info-title">
       <div class="section-head">
         <span class="section-accent" aria-hidden="true"></span>
-        <h2 class="section-title" id="sec-info">展讯详情</h2>
+        <h2 class="section-title" id="sec-info-title">展讯详情</h2>
         <span class="section-en">INFORMATION</span>
       </div>
 
@@ -817,25 +1021,63 @@
       </div>
     </section>
 
-    <!-- 第四屏：官方原版邀请函赏析 -->
-    <section class="section reveal delay-3" aria-labelledby="sec-poster">
+    <!-- 第四屏半：精选书法作品赏析 (10幅) -->
+    <section class="section" id="secWorks" aria-labelledby="sec-works-title">
       <div class="section-head">
         <span class="section-accent" aria-hidden="true"></span>
-        <h2 class="section-title" id="sec-poster">官方邀请函</h2>
-        <span class="section-en">POSTER</span>
+        <h2 class="section-title" id="sec-works-title">精选作品赏析</h2>
+        <span class="section-en">SELECTED WORKS</span>
       </div>
 
-      <div class="poster-frame" id="posterFrame" role="button" tabindex="0" aria-label="点击放大查看官方邀请函海报">
-        <img src="./poster.jpg" alt="平常心象 庞学平书法作品展 官方邀请函海报" id="posterImg" />
+      <div class="works-list" id="worksList">
+        <figure class="work-card" data-index="0" style="margin:0;">
+          <img src="./works/work-01.jpg" alt="庞学平书法作品 篆隶条幅" loading="lazy" />
+          <figcaption class="work-meta"><span class="work-title">篆隶条幅</span><span class="work-num">壹</span></figcaption>
+        </figure>
+        <figure class="work-card" data-index="1" style="margin:0;">
+          <img src="./works/work-02.jpg" alt="庞学平书法作品 篆隶中堂" loading="lazy" />
+          <figcaption class="work-meta"><span class="work-title">篆隶条幅 · 丙午书于中州</span><span class="work-num">贰</span></figcaption>
+        </figure>
+        <figure class="work-card" data-index="2" style="margin:0;">
+          <img src="./works/work-03.jpg" alt="庞学平书法作品 拟秦诏版" loading="lazy" />
+          <figcaption class="work-meta"><span class="work-title">拟秦诏版书法</span><span class="work-num">叁</span></figcaption>
+        </figure>
+        <figure class="work-card" data-index="3" style="margin:0;">
+          <img src="./works/work-04.jpg" alt="庞学平书法作品 汉祀三公山碑集联" loading="lazy" />
+          <figcaption class="work-meta"><span class="work-title">汉祀三公山碑集联</span><span class="work-num">肆</span></figcaption>
+        </figure>
+        <figure class="work-card" data-index="4" style="margin:0;">
+          <img src="./works/work-05.jpg" alt="庞学平书法作品 阳遂富贵" loading="lazy" />
+          <figcaption class="work-meta"><span class="work-title">《阳遂富贵》汉砖吉语</span><span class="work-num">伍</span></figcaption>
+        </figure>
+        <figure class="work-card" data-index="5" style="margin:0;">
+          <img src="./works/work-06.jpg" alt="庞学平书法作品 惠风和畅" loading="lazy" />
+          <figcaption class="work-meta"><span class="work-title">《惠风和畅》附兰亭序题跋</span><span class="work-num">陆</span></figcaption>
+        </figure>
+        <figure class="work-card" data-index="6" style="margin:0;">
+          <img src="./works/work-07.jpg" alt="庞学平书法作品 长寿安乐" loading="lazy" />
+          <figcaption class="work-meta"><span class="work-title">《长寿安乐》汉砖吉语</span><span class="work-num">柒</span></figcaption>
+        </figure>
+        <figure class="work-card" data-index="7" style="margin:0;">
+          <img src="./works/work-08.jpg" alt="庞学平书法作品 万岁不败" loading="lazy" />
+          <figcaption class="work-meta"><span class="work-title">《万岁不败》汉砖吉语</span><span class="work-num">捌</span></figcaption>
+        </figure>
+        <figure class="work-card" data-index="8" style="margin:0;">
+          <img src="./works/work-09.jpg" alt="庞学平书法作品 贵阳甲秀楼长联" loading="lazy" />
+          <figcaption class="work-meta"><span class="work-title">贵阳甲秀楼长联 · 青笺隶书</span><span class="work-num">玖</span></figcaption>
+        </figure>
+        <figure class="work-card" data-index="9" style="margin:0;">
+          <img src="./works/work-10.jpg" alt="庞学平书法作品 福寿康宁" loading="lazy" />
+          <figcaption class="work-meta"><span class="work-title">《福寿康宁》朱笺大字</span><span class="work-num">拾</span></figcaption>
+        </figure>
       </div>
-      <p class="poster-caption">轻触查看大图 · 长按保存原版邀请函</p>
     </section>
 
     <!-- 第五屏：微信转发与朋友圈分享工具 -->
-    <section class="section reveal delay-4" aria-labelledby="sec-share">
+    <section class="section" id="secShare" aria-labelledby="sec-share-title">
       <div class="section-head">
         <span class="section-accent" aria-hidden="true"></span>
-        <h2 class="section-title" id="sec-share">转发邀约</h2>
+        <h2 class="section-title" id="sec-share-title">转发邀约</h2>
         <span class="section-en">SHARE</span>
       </div>
 
@@ -857,6 +1099,16 @@
             <polyline points="21 15 16 10 5 21"></polyline>
           </svg>
           生成朋友圈分享海报
+        </button>
+
+        <button type="button" class="btn btn-soft" id="btnZoomPoster">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <line x1="11" y1="8" x2="11" y2="14"></line>
+            <line x1="8" y1="11" x2="14" y2="11"></line>
+          </svg>
+          查看高清原版海报
         </button>
 
         <button type="button" class="btn btn-soft" id="btnNativeShare">
@@ -882,10 +1134,15 @@
     </footer>
   </main>
 
-  <!-- 全屏海报灯箱 -->
-  <div class="overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="官方海报大图预览">
+  <!-- 全屏作品与海报灯箱 -->
+  <div class="overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="高清大图预览">
     <button type="button" class="overlay-close" id="lightboxClose" aria-label="关闭预览">&times;</button>
-    <img src="./poster.jpg" alt="平常心象 庞学平书法作品展 官方邀请函大图" class="lightbox-img" />
+    <img src="./poster.jpg" alt="高清预览" class="lightbox-img" id="lightboxImg" />
+    <div class="lightbox-nav" id="lightboxNav" style="display:none;">
+      <button type="button" id="lbPrev">上一幅</button>
+      <span id="lbCaption">1 / 10</span>
+      <button type="button" id="lbNext">下一幅</button>
+    </div>
   </div>
 
   <!-- 地图导航底部抽屉 -->
@@ -953,14 +1210,289 @@
         ta.focus();
         ta.select();
         let ok = false;
-        try {
-          ok = document.execCommand('copy');
-        } catch (_) {
-          ok = false;
-        }
+        try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
         document.body.removeChild(ta);
         return ok;
       }
+
+      /* =======================================================
+         东方五声禅意古琴配乐引擎 (Web Audio API · 零外链免版权)
+         D宫五声音阶：D E G A B（古琴泛音 + 柔和回声 + 远山禅磬）
+         ======================================================= */
+      const ZenMusic = (function () {
+        let ctx = null;
+        let master = null;
+        let delayNode = null;
+        let isPlaying = false;
+        let stepTimer = null;
+        let stepIndex = 0;
+
+        // [主音Hz, 伴音Hz(可选), 间隔ms, 禅磬标志]
+        const phrase = [
+          [293.66, 146.83, 2800, true],   // D4 + D3 (起音配轻磬)
+          [329.63, 0,      2200, false],  // E4
+          [392.00, 196.00, 3200, false],  // G4 + G3
+          [440.00, 0,      2400, false],  // A4
+          [392.00, 0,      2600, false],  // G4
+          [329.63, 220.00, 3400, false],  // E4 + A3
+          [293.66, 0,      3000, false],  // D4
+          [220.00, 146.83, 3800, true],   // A3 + D3 (留白呼吸)
+          [392.00, 0,      2400, false],  // G4
+          [440.00, 293.66, 2800, false],  // A4 + D4
+          [493.88, 0,      2600, false],  // B4
+          [587.33, 293.66, 3600, false],  // D5 + D4 (高泛音)
+          [440.00, 0,      2500, false],  // A4
+          [392.00, 196.00, 3000, false],  // G4 + G3
+          [329.63, 0,      2600, false],  // E4
+          [293.66, 146.83, 4200, true]    // D4 + D3 (落韵)
+        ];
+
+        function init() {
+          if (ctx) return;
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          ctx = new AudioCtx();
+
+          master = ctx.createGain();
+          master.gain.value = 0.0001;
+
+          // 柔和空灵回声网络
+          delayNode = ctx.createDelay(1.2);
+          delayNode.delayTime.value = 0.44;
+          const feedback = ctx.createGain();
+          feedback.gain.value = 0.30;
+          const delayFilter = ctx.createBiquadFilter();
+          delayFilter.type = 'lowpass';
+          delayFilter.frequency.value = 1100;
+
+          delayNode.connect(delayFilter);
+          delayFilter.connect(feedback);
+          feedback.connect(delayNode);
+
+          const wetGain = ctx.createGain();
+          wetGain.gain.value = 0.34;
+          delayFilter.connect(wetGain);
+          wetGain.connect(master);
+
+          master.connect(ctx.destination);
+        }
+
+        function pluckGuqin(freq, gainAmt, duration) {
+          if (!ctx || !freq) return;
+          const now = ctx.currentTime;
+
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(Math.min(freq * 4.2, 1600), now);
+          filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.15, 280), now + duration * 0.8);
+
+          const env = ctx.createGain();
+          env.gain.setValueAtTime(0.0001, now);
+          env.gain.linearRampToValueAtTime(gainAmt, now + 0.022);
+          env.gain.exponentialRampToValueAtTime(gainAmt * 0.36, now + 0.45);
+          env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          // 基频（温润正弦）
+          const osc1 = ctx.createOscillator();
+          osc1.type = 'sine';
+          osc1.frequency.setValueAtTime(freq, now);
+
+          // 二次泛音（轻柔三角波，增添古琴木腔质感）
+          const osc2 = ctx.createOscillator();
+          osc2.type = 'triangle';
+          osc2.frequency.setValueAtTime(freq * 2, now);
+          const g2 = ctx.createGain();
+          g2.gain.value = 0.14;
+
+          // 三次泛音（极淡）
+          const osc3 = ctx.createOscillator();
+          osc3.type = 'sine';
+          osc3.frequency.setValueAtTime(freq * 3, now);
+          const g3 = ctx.createGain();
+          g3.gain.value = 0.04;
+
+          osc1.connect(filter);
+          osc2.connect(g2); g2.connect(filter);
+          osc3.connect(g3); g3.connect(filter);
+
+          filter.connect(env);
+          env.connect(master);
+          env.connect(delayNode);
+
+          osc1.start(now); osc2.start(now); osc3.start(now);
+          const stopAt = now + duration + 0.1;
+          osc1.stop(stopAt); osc2.stop(stopAt); osc3.stop(stopAt);
+        }
+
+        function strikeChime() {
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, now);
+          const env = ctx.createGain();
+          env.gain.setValueAtTime(0.0001, now);
+          env.gain.linearRampToValueAtTime(0.022, now + 0.04);
+          env.gain.exponentialRampToValueAtTime(0.0001, now + 4.5);
+          osc.connect(env);
+          env.connect(master);
+          env.connect(delayNode);
+          osc.start(now);
+          osc.stop(now + 4.6);
+        }
+
+        function scheduleNext() {
+          if (!isPlaying) return;
+          const [f1, f2, wait, chime] = phrase[stepIndex % phrase.length];
+          stepIndex++;
+          pluckGuqin(f1, 0.24, 3.8);
+          if (f2) {
+            setTimeout(() => { if (isPlaying) pluckGuqin(f2, 0.14, 4.4); }, 180);
+          }
+          if (chime) strikeChime();
+          stepTimer = setTimeout(scheduleNext, wait);
+        }
+
+        function start() {
+          init();
+          if (!ctx) return false;
+          if (ctx.state === 'suspended') ctx.resume();
+          if (isPlaying) return true;
+          isPlaying = true;
+          master.gain.cancelScheduledValues(ctx.currentTime);
+          master.gain.setTargetAtTime(0.72, ctx.currentTime, 0.35);
+          scheduleNext();
+          return true;
+        }
+
+        function stop() {
+          isPlaying = false;
+          clearTimeout(stepTimer);
+          if (ctx && master) {
+            master.gain.cancelScheduledValues(ctx.currentTime);
+            master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.25);
+          }
+        }
+
+        function toggle() {
+          if (isPlaying) { stop(); return false; }
+          return start();
+        }
+
+        function playing() { return isPlaying; }
+
+        return { start, stop, toggle, playing };
+      })();
+
+      const musicFab = document.getElementById('musicFab');
+      const musicLabel = document.getElementById('musicLabel');
+
+      function syncMusicUI(on) {
+        musicFab.classList.toggle('playing', on);
+        musicLabel.textContent = on ? '禅乐中' : '禅乐';
+      }
+
+      musicFab.addEventListener('click', function () {
+        const on = ZenMusic.toggle();
+        syncMusicUI(on);
+        showToast(on ? '已开启东方五声禅意配乐' : '已暂停背景音乐');
+      });
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden && ZenMusic.playing()) {
+          ZenMusic.stop();
+          syncMusicUI(false);
+        }
+      });
+
+      /* =======================================================
+         循序自动浏览控制 (平滑卷轴缓动，用户触摸立即礼貌暂停)
+         ======================================================= */
+      let autoScrolling = false;
+      let rafId = null;
+      let lastTs = 0;
+      const playPill = document.getElementById('playPill');
+      const playPillText = document.getElementById('playPillText');
+      const playPillBtn = document.getElementById('playPillBtn');
+
+      function stopAutoScroll(silent) {
+        if (!autoScrolling) return;
+        autoScrolling = false;
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = null;
+        playPillText.textContent = '已暂停循序浏览';
+        playPillBtn.textContent = '继续';
+        if (silent) playPill.classList.remove('visible');
+      }
+
+      function runAutoScroll(ts) {
+        if (!autoScrolling) return;
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min((ts - lastTs) / 1000, 0.08);
+        lastTs = ts;
+
+        const maxY = document.documentElement.scrollHeight - window.innerHeight;
+        if (window.scrollY >= maxY - 2) {
+          stopAutoScroll(false);
+          playPillText.textContent = '已览完全篇';
+          playPillBtn.textContent = '重览';
+          return;
+        }
+        // 每秒约 34px，舒缓雅致如展卷
+        window.scrollBy(0, 34 * dt);
+        rafId = requestAnimationFrame(runAutoScroll);
+      }
+
+      function startAutoScroll() {
+        autoScrolling = true;
+        lastTs = 0;
+        playPill.classList.add('visible');
+        playPillText.textContent = '循序赏展中';
+        playPillBtn.textContent = '暂停';
+        rafId = requestAnimationFrame(runAutoScroll);
+      }
+
+      function startExhibitionExperience() {
+        const on = ZenMusic.start();
+        syncMusicUI(on);
+        const heroEl = document.getElementById('secHero');
+        if (heroEl) {
+          heroEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        setTimeout(() => {
+          startAutoScroll();
+        }, 900);
+      }
+
+      document.getElementById('btnStartShow').addEventListener('click', startExhibitionExperience);
+      document.getElementById('coverFrame').addEventListener('click', startExhibitionExperience);
+      document.getElementById('coverFrame').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          startExhibitionExperience();
+        }
+      });
+
+      playPillBtn.addEventListener('click', function () {
+        if (autoScrolling) {
+          stopAutoScroll(false);
+        } else {
+          const maxY = document.documentElement.scrollHeight - window.innerHeight;
+          if (window.scrollY >= maxY - 12) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(startAutoScroll, 700);
+          } else {
+            startAutoScroll();
+          }
+        }
+      });
+
+      // 用户手动触控/滚轮时立刻礼貌暂停自动滚动
+      ['wheel', 'touchstart'].forEach(evt => {
+        window.addEventListener(evt, () => {
+          if (autoScrolling) stopAutoScroll(false);
+        }, { passive: true });
+      });
 
       // 1. 洒净开幕动态状态计算
       function updateStatus() {
@@ -971,8 +1503,7 @@
         if (!el || isNaN(opening.getTime())) return;
 
         if (now < opening) {
-          const diffMs = opening.getTime() - now.getTime();
-          const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+          const days = Math.ceil((opening.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
           el.textContent = days <= 1 ? '明日洒净开幕' : '距洒净开幕还有 ' + days + ' 天';
         } else if (now <= end) {
           el.textContent = '展览进行中 · 诚邀观展';
@@ -1021,26 +1552,57 @@
 
       // 4. 地图导航抽屉
       const mapSheet = document.getElementById('mapSheet');
-      document.getElementById('btnMap').addEventListener('click', () => mapSheet.classList.add('open'));
+      document.getElementById('btnMap').addEventListener('click', () => {
+        stopAutoScroll(false);
+        mapSheet.classList.add('open');
+      });
       document.getElementById('mapSheetClose').addEventListener('click', () => mapSheet.classList.remove('open'));
-      mapSheet.addEventListener('click', (e) => {
-        if (e.target === mapSheet) mapSheet.classList.remove('open');
+      mapSheet.addEventListener('click', (e) => { if (e.target === mapSheet) mapSheet.classList.remove('open'); });
+
+      // 5. 海报与10幅作品全屏灯箱
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxNav = document.getElementById('lightboxNav');
+      const lbCaption = document.getElementById('lbCaption');
+      const workCards = Array.from(document.querySelectorAll('#worksList .work-card'));
+      let currentWorkIdx = -1;
+
+      function showWorkInLightbox(idx) {
+        currentWorkIdx = (idx + workCards.length) % workCards.length;
+        const img = workCards[currentWorkIdx].querySelector('img');
+        const title = workCards[currentWorkIdx].querySelector('.work-title').textContent;
+        lightboxImg.src = img.src;
+        lightboxImg.alt = title;
+        lbCaption.textContent = (currentWorkIdx + 1) + ' / ' + workCards.length;
+        lightboxNav.style.display = 'inline-flex';
+        lightbox.classList.add('open');
+      }
+
+      workCards.forEach((card, idx) => {
+        card.addEventListener('click', () => {
+          stopAutoScroll(false);
+          showWorkInLightbox(idx);
+        });
       });
 
-      // 5. 海报全屏灯箱
-      const lightbox = document.getElementById('lightbox');
-      const openLightbox = () => lightbox.classList.add('open');
-      document.getElementById('posterFrame').addEventListener('click', openLightbox);
-      document.getElementById('posterFrame').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openLightbox();
-        }
+      document.getElementById('lbPrev').addEventListener('click', (e) => {
+        e.stopPropagation();
+        showWorkInLightbox(currentWorkIdx - 1);
+      });
+      document.getElementById('lbNext').addEventListener('click', (e) => {
+        e.stopPropagation();
+        showWorkInLightbox(currentWorkIdx + 1);
+      });
+
+      document.getElementById('btnZoomPoster').addEventListener('click', () => {
+        stopAutoScroll(false);
+        lightboxImg.src = document.getElementById('posterImg').src;
+        lightboxImg.alt = '官方邀请函原版海报';
+        lightboxNav.style.display = 'none';
+        lightbox.classList.add('open');
       });
       document.getElementById('lightboxClose').addEventListener('click', () => lightbox.classList.remove('open'));
-      lightbox.addEventListener('click', (e) => {
-        if (e.target === lightbox) lightbox.classList.remove('open');
-      });
+      lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
 
       // 6. 复制微信转发文案
       document.getElementById('btnCopyShare').addEventListener('click', async function () {
@@ -1055,20 +1617,19 @@
           '展览地点：洛阳 · 白马寺释源美术馆',
           '一纸墨韵，自在平常，恭候莅临！'
         ];
-        if (isPublic) {
-          lines.push('在线展讯：' + window.location.href);
-        }
+        if (isPublic) lines.push('在线展讯：' + window.location.href);
         const ok = await copyText(lines.join('\n'));
         showToast(ok ? '已复制微信转发文案，去粘贴即可' : '复制失败，请稍后重试');
       });
 
-      // 7. 生成朋友圈分享海报 (1080px 宽高清 PNG)
+      // 7. 生成朋友圈分享海报
       const cardModal = document.getElementById('cardModal');
       const shareCardImg = document.getElementById('shareCardImg');
       const cardDownloadBtn = document.getElementById('cardDownloadBtn');
       const shareCardTip = document.getElementById('shareCardTip');
 
       document.getElementById('btnMakeCard').addEventListener('click', function () {
+        stopAutoScroll(false);
         const posterImg = document.getElementById('posterImg');
         if (!posterImg || !posterImg.complete || !posterImg.naturalWidth) {
           showToast('海报加载中，请稍候再试');
@@ -1087,11 +1648,9 @@
           canvas.height = H;
           const ctx = canvas.getContext('2d');
 
-          // 宣纸底色
           ctx.fillStyle = '#FAF8F3';
           ctx.fillRect(0, 0, W, H);
 
-          // 装裱白框与微阴影
           ctx.save();
           ctx.shadowColor = 'rgba(28, 27, 25, 0.10)';
           ctx.shadowBlur = 24;
@@ -1100,10 +1659,8 @@
           ctx.fillRect(pad - 12, pad - 12, innerW + 24, posterH + 24);
           ctx.restore();
 
-          // 绘制原海报
           ctx.drawImage(posterImg, pad, pad, innerW, posterH);
 
-          // 底部展讯铭牌分隔线
           const baseY = pad + posterH + 54;
           ctx.strokeStyle = 'rgba(28, 27, 25, 0.12)';
           ctx.lineWidth = 2;
@@ -1112,7 +1669,6 @@
           ctx.lineTo(W - pad, baseY - 22);
           ctx.stroke();
 
-          // 左侧信息
           ctx.fillStyle = '#1C1B19';
           ctx.font = '600 38px "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif';
           ctx.fillText('平常心象 · 庞学平书法作品展', pad, baseY + 26);
@@ -1125,7 +1681,6 @@
           ctx.font = '500 25px "PingFang SC", "Microsoft YaHei", sans-serif';
           ctx.fillText('洒净开幕：2026.12.15 上午 09:45', pad, baseY + 122);
 
-          // 右下角禅橙印章
           const sealW = 196;
           const sealH = 56;
           const sealX = W - pad - sealW;
@@ -1145,7 +1700,6 @@
           shareCardTip.textContent = '长按上方图片保存，即可发朋友圈或微信群';
           cardModal.classList.add('open');
         } catch (err) {
-          // 本地 file:// 降级：直接展示原海报
           shareCardImg.src = posterImg.src;
           cardDownloadBtn.style.display = 'none';
           shareCardTip.textContent = '长按上方邀请函图片即可保存转发';
@@ -1154,18 +1708,17 @@
       });
 
       document.getElementById('cardModalClose').addEventListener('click', () => cardModal.classList.remove('open'));
-      cardModal.addEventListener('click', (e) => {
-        if (e.target === cardModal) cardModal.classList.remove('open');
-      });
+      cardModal.addEventListener('click', (e) => { if (e.target === cardModal) cardModal.classList.remove('open'); });
 
       // 8. 分享给好友 / 朋友圈
       const wxGuide = document.getElementById('wxGuide');
       document.getElementById('btnNativeShare').addEventListener('click', async function () {
+        stopAutoScroll(false);
         const isWeChat = /MicroMessenger/i.test(navigator.userAgent);
         if (!isWeChat && navigator.share) {
           try {
             await navigator.share({
-              title: '平常心象 · 庞学平书法作品展｜邀请函',
+              title: '平常心象 · 庞学平书法作品展｜有声邀请函',
               text: '2026.12.15–2027.01.15｜洛阳·白马寺释源美术馆｜12月15日上午09:45洒净开幕，恭候莅临。',
               url: window.location.href
             });
