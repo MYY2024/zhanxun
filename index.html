@@ -891,7 +891,7 @@
         <circle cx="18" cy="16" r="3"></circle>
       </svg>
     </span>
-    <span id="musicLabel">禅乐</span>
+    <span id="musicLabel">高山流水</span>
   </button>
 
   <!-- 底部循序浏览状态胶囊 -->
@@ -918,7 +918,7 @@
           </svg>
           轻触开启 · 有声赏展
         </button>
-        <p class="cover-hint">开启东方五声禅意配乐 · 自动循序浏览展讯</p>
+        <p class="cover-hint">开启古筝《高山流水》配乐 · 自动循序浏览展讯</p>
       </div>
     </section>
 
@@ -1025,7 +1025,7 @@
     <section class="section" id="secWorks" aria-labelledby="sec-works-title">
       <div class="section-head">
         <span class="section-accent" aria-hidden="true"></span>
-        <h2 class="section-title" id="sec-works-title">精选作品赏析</h2>
+        <h2 class="section-title" id="sec-works-title">部分作品赏析</h2>
         <span class="section-en">SELECTED WORKS</span>
       </div>
 
@@ -1069,6 +1069,10 @@
         <figure class="work-card" data-index="9" style="margin:0;">
           <img src="./works/work-10.jpg" alt="庞学平书法作品 福寿康宁" loading="lazy" />
           <figcaption class="work-meta"><span class="work-title">《福寿康宁》朱笺大字</span><span class="work-num">拾</span></figcaption>
+        </figure>
+        <figure class="work-card" data-index="10" style="margin:0;">
+          <img src="./works/work-11.jpg" alt="庞学平书法作品 临北魏始平公造像记六条屏" loading="lazy" />
+          <figcaption class="work-meta"><span class="work-title">临北魏《始平公造像记》六条屏</span><span class="work-num">拾壹</span></figcaption>
         </figure>
       </div>
     </section>
@@ -1216,35 +1220,81 @@
       }
 
       /* =======================================================
-         东方五声禅意古琴配乐引擎 (Web Audio API · 零外链免版权)
-         D宫五声音阶：D E G A B（古琴泛音 + 柔和回声 + 远山禅磬）
+         古筝意境《高山流水》配乐引擎 (Web Audio API · 零外链免版权)
+         D宫五声音阶 (1=D 2=E 3=F# 5=A 6=B)：高山苍劲 + 流水刮奏
          ======================================================= */
       const ZenMusic = (function () {
         let ctx = null;
         let master = null;
-        let delayNode = null;
+        let delayL = null;
+        let delayR = null;
         let isPlaying = false;
         let stepTimer = null;
+        let subTimers = [];
         let stepIndex = 0;
 
-        // [主音Hz, 伴音Hz(可选), 间隔ms, 禅磬标志]
-        const phrase = [
-          [293.66, 146.83, 2800, true],   // D4 + D3 (起音配轻磬)
-          [329.63, 0,      2200, false],  // E4
-          [392.00, 196.00, 3200, false],  // G4 + G3
-          [440.00, 0,      2400, false],  // A4
-          [392.00, 0,      2600, false],  // G4
-          [329.63, 220.00, 3400, false],  // E4 + A3
-          [293.66, 0,      3000, false],  // D4
-          [220.00, 146.83, 3800, true],   // A3 + D3 (留白呼吸)
-          [392.00, 0,      2400, false],  // G4
-          [440.00, 293.66, 2800, false],  // A4 + D4
-          [493.88, 0,      2600, false],  // B4
-          [587.33, 293.66, 3600, false],  // D5 + D4 (高泛音)
-          [440.00, 0,      2500, false],  // A4
-          [392.00, 196.00, 3000, false],  // G4 + G3
-          [329.63, 0,      2600, false],  // E4
-          [293.66, 146.83, 4200, true]    // D4 + D3 (落韵)
+        // D大调五声音阶频率表 (1=D4)
+        const N = {
+          '5L': 220.00, '6L': 246.94,
+          '1':  293.66, '2':  329.63, '3':  369.99, '5':  440.00, '6':  493.88,
+          '1H': 587.33, '2H': 659.25, '3H': 739.99, '5H': 880.00, '6H': 987.77,
+          '1HH': 1174.66
+        };
+
+        // 曲谱事件：type = 'note' | 'gliss'
+        const score = [
+          // 第一段：高山巍峨（苍劲起势）
+          { type: 'gliss', notes: ['5L','6L','1','2','3','5'], step: 75, gain: 0.14, wait: 1600 },
+          { type: 'note',  f: N['5'],  bass: N['5L'], dur: 2.8, wait: 950 },
+          { type: 'note',  f: N['6'],  bass: 0,       dur: 2.2, wait: 650 },
+          { type: 'note',  f: N['1H'], bass: N['1'],  dur: 3.0, wait: 1050 },
+          { type: 'note',  f: N['2H'], bass: 0,       dur: 2.4, wait: 750 },
+          { type: 'note',  f: N['3H'], bass: N['3'],  dur: 3.2, wait: 1100 },
+          { type: 'note',  f: N['2H'], bass: 0,       dur: 2.0, wait: 620 },
+          { type: 'note',  f: N['1H'], bass: 0,       dur: 2.2, wait: 680 },
+          { type: 'note',  f: N['6'],  bass: N['6L'], dur: 2.8, wait: 980 },
+          { type: 'note',  f: N['5'],  bass: N['5L'], dur: 3.8, wait: 1850 },
+
+          // 高山回旋
+          { type: 'note',  f: N['6'],  bass: N['6L'], dur: 2.4, wait: 780 },
+          { type: 'note',  f: N['1H'], bass: 0,       dur: 2.2, wait: 620 },
+          { type: 'note',  f: N['2H'], bass: N['2'],  dur: 2.8, wait: 920 },
+          { type: 'note',  f: N['1H'], bass: 0,       dur: 2.0, wait: 620 },
+          { type: 'note',  f: N['6'],  bass: 0,       dur: 2.2, wait: 680 },
+          { type: 'note',  f: N['5'],  bass: N['5L'], dur: 2.6, wait: 850 },
+          { type: 'note',  f: N['3'],  bass: 0,       dur: 2.4, wait: 750 },
+          { type: 'note',  f: N['2'],  bass: N['5L'], dur: 3.6, wait: 1750 },
+
+          // 第二段：流水潺潺（标志性上行清泉刮奏）
+          { type: 'gliss', notes: ['1','2','3','5','6','1H','2H','3H','5H'], step: 62, gain: 0.15, wait: 1350 },
+          { type: 'note',  f: N['5H'], bass: N['5'],  dur: 2.2, wait: 520 },
+          { type: 'note',  f: N['3H'], bass: 0,       dur: 1.9, wait: 460 },
+          { type: 'note',  f: N['2H'], bass: 0,       dur: 1.9, wait: 460 },
+          { type: 'note',  f: N['3H'], bass: N['3'],  dur: 2.4, wait: 680 },
+          { type: 'note',  f: N['1H'], bass: 0,       dur: 1.9, wait: 460 },
+          { type: 'note',  f: N['2H'], bass: 0,       dur: 1.9, wait: 460 },
+          { type: 'note',  f: N['6'],  bass: N['6L'], dur: 2.4, wait: 680 },
+          { type: 'note',  f: N['1H'], bass: 0,       dur: 2.0, wait: 520 },
+
+          // 溪流回转（下行清泉刮奏）
+          { type: 'gliss', notes: ['5H','3H','2H','1H','6','5','3','2','1'], step: 68, gain: 0.14, wait: 1500 },
+          { type: 'note',  f: N['5'],  bass: N['5L'], dur: 2.4, wait: 700 },
+          { type: 'note',  f: N['6'],  bass: 0,       dur: 2.0, wait: 580 },
+          { type: 'note',  f: N['3'],  bass: N['1'],  dur: 2.6, wait: 820 },
+          { type: 'note',  f: N['5'],  bass: 0,       dur: 2.4, wait: 760 },
+          { type: 'note',  f: N['2'],  bass: 0,       dur: 2.2, wait: 680 },
+          { type: 'note',  f: N['3'],  bass: 0,       dur: 2.2, wait: 680 },
+          { type: 'note',  f: N['1'],  bass: N['5L'], dur: 3.6, wait: 1650 },
+
+          // 第三段：云水禅心（高音泛音收束归宁）
+          { type: 'gliss', notes: ['5L','1','2','3','5','6','1H'], step: 82, gain: 0.13, wait: 1450 },
+          { type: 'note',  f: N['6'],  bass: 0,       dur: 2.4, wait: 780 },
+          { type: 'note',  f: N['1H'], bass: N['1'],  dur: 2.8, wait: 980 },
+          { type: 'note',  f: N['6'],  bass: 0,       dur: 2.2, wait: 720 },
+          { type: 'note',  f: N['5'],  bass: N['5L'], dur: 2.8, wait: 960 },
+          { type: 'note',  f: N['3'],  bass: 0,       dur: 2.4, wait: 780 },
+          { type: 'note',  f: N['2'],  bass: 0,       dur: 2.4, wait: 820 },
+          { type: 'note',  f: N['1'],  bass: N['5L'], dur: 4.4, wait: 2600 }
         ];
 
         function init() {
@@ -1256,101 +1306,112 @@
           master = ctx.createGain();
           master.gain.value = 0.0001;
 
-          // 柔和空灵回声网络
-          delayNode = ctx.createDelay(1.2);
-          delayNode.delayTime.value = 0.44;
-          const feedback = ctx.createGain();
-          feedback.gain.value = 0.30;
-          const delayFilter = ctx.createBiquadFilter();
-          delayFilter.type = 'lowpass';
-          delayFilter.frequency.value = 1100;
+          // 空谷回声混响（模拟山谷残响）
+          delayL = ctx.createDelay(1.2);
+          delayL.delayTime.value = 0.36;
+          delayR = ctx.createDelay(1.2);
+          delayR.delayTime.value = 0.54;
 
-          delayNode.connect(delayFilter);
-          delayFilter.connect(feedback);
-          feedback.connect(delayNode);
+          const fbL = ctx.createGain(); fbL.gain.value = 0.26;
+          const fbR = ctx.createGain(); fbR.gain.value = 0.22;
 
-          const wetGain = ctx.createGain();
-          wetGain.gain.value = 0.34;
-          delayFilter.connect(wetGain);
-          wetGain.connect(master);
+          const lp = ctx.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.value = 1800;
+
+          delayL.connect(lp);
+          delayR.connect(lp);
+          lp.connect(fbL); fbL.connect(delayL);
+          lp.connect(fbR); fbR.connect(delayR);
+
+          const wet = ctx.createGain();
+          wet.gain.value = 0.30;
+          lp.connect(wet);
+          wet.connect(master);
 
           master.connect(ctx.destination);
         }
 
-        function pluckGuqin(freq, gainAmt, duration) {
+        function pluckGuzheng(freq, gainAmt, duration) {
           if (!ctx || !freq) return;
           const now = ctx.currentTime;
 
+          // 拨弦动态低通滤波（起音清脆明亮，余韵温润圆滑）
           const filter = ctx.createBiquadFilter();
           filter.type = 'lowpass';
-          filter.frequency.setValueAtTime(Math.min(freq * 4.2, 1600), now);
-          filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.15, 280), now + duration * 0.8);
+          filter.Q.value = 1.2;
+          filter.frequency.setValueAtTime(Math.min(freq * 6.5, 3600), now);
+          filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.4, 420), now + Math.min(duration * 0.65, 1.8));
 
           const env = ctx.createGain();
           env.gain.setValueAtTime(0.0001, now);
-          env.gain.linearRampToValueAtTime(gainAmt, now + 0.022);
-          env.gain.exponentialRampToValueAtTime(gainAmt * 0.36, now + 0.45);
+          env.gain.linearRampToValueAtTime(gainAmt, now + 0.008);
+          env.gain.exponentialRampToValueAtTime(gainAmt * 0.42, now + 0.28);
           env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
-          // 基频（温润正弦）
+          // 基频 + 古筝钢丝弦明亮谐波
           const osc1 = ctx.createOscillator();
-          osc1.type = 'sine';
+          osc1.type = 'triangle';
           osc1.frequency.setValueAtTime(freq, now);
 
-          // 二次泛音（轻柔三角波，增添古琴木腔质感）
           const osc2 = ctx.createOscillator();
-          osc2.type = 'triangle';
+          osc2.type = 'sine';
           osc2.frequency.setValueAtTime(freq * 2, now);
-          const g2 = ctx.createGain();
-          g2.gain.value = 0.14;
+          const g2 = ctx.createGain(); g2.gain.value = 0.28;
 
-          // 三次泛音（极淡）
           const osc3 = ctx.createOscillator();
           osc3.type = 'sine';
           osc3.frequency.setValueAtTime(freq * 3, now);
-          const g3 = ctx.createGain();
-          g3.gain.value = 0.04;
+          const g3 = ctx.createGain(); g3.gain.value = 0.11;
+
+          const osc4 = ctx.createOscillator();
+          osc4.type = 'sine';
+          osc4.frequency.setValueAtTime(freq * 4, now);
+          const g4 = ctx.createGain(); g4.gain.value = 0.04;
 
           osc1.connect(filter);
           osc2.connect(g2); g2.connect(filter);
           osc3.connect(g3); g3.connect(filter);
+          osc4.connect(g4); g4.connect(filter);
 
           filter.connect(env);
           env.connect(master);
-          env.connect(delayNode);
+          env.connect(delayL);
+          env.connect(delayR);
 
-          osc1.start(now); osc2.start(now); osc3.start(now);
-          const stopAt = now + duration + 0.1;
-          osc1.stop(stopAt); osc2.stop(stopAt); osc3.stop(stopAt);
+          const stopAt = now + duration + 0.08;
+          osc1.start(now); osc2.start(now); osc3.start(now); osc4.start(now);
+          osc1.stop(stopAt); osc2.stop(stopAt); osc3.stop(stopAt); osc4.stop(stopAt);
         }
 
-        function strikeChime() {
-          if (!ctx) return;
-          const now = ctx.currentTime;
-          const osc = ctx.createOscillator();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(880, now);
-          const env = ctx.createGain();
-          env.gain.setValueAtTime(0.0001, now);
-          env.gain.linearRampToValueAtTime(0.022, now + 0.04);
-          env.gain.exponentialRampToValueAtTime(0.0001, now + 4.5);
-          osc.connect(env);
-          env.connect(master);
-          env.connect(delayNode);
-          osc.start(now);
-          osc.stop(now + 4.6);
+        function playGlissando(noteKeys, stepMs, baseGain) {
+          noteKeys.forEach((k, idx) => {
+            const t = setTimeout(() => {
+              if (!isPlaying) return;
+              const amp = baseGain * (0.72 + 0.35 * (idx / Math.max(noteKeys.length - 1, 1)));
+              pluckGuzheng(N[k], amp, 2.4);
+            }, idx * stepMs);
+            subTimers.push(t);
+          });
         }
 
         function scheduleNext() {
           if (!isPlaying) return;
-          const [f1, f2, wait, chime] = phrase[stepIndex % phrase.length];
+          const ev = score[stepIndex % score.length];
           stepIndex++;
-          pluckGuqin(f1, 0.24, 3.8);
-          if (f2) {
-            setTimeout(() => { if (isPlaying) pluckGuqin(f2, 0.14, 4.4); }, 180);
+
+          if (ev.type === 'gliss') {
+            playGlissando(ev.notes, ev.step, ev.gain);
+          } else {
+            pluckGuzheng(ev.f, 0.22, ev.dur);
+            if (ev.bass) {
+              const t = setTimeout(() => {
+                if (isPlaying) pluckGuzheng(ev.bass, 0.13, ev.dur + 0.6);
+              }, 55);
+              subTimers.push(t);
+            }
           }
-          if (chime) strikeChime();
-          stepTimer = setTimeout(scheduleNext, wait);
+          stepTimer = setTimeout(scheduleNext, ev.wait);
         }
 
         function start() {
@@ -1360,7 +1421,7 @@
           if (isPlaying) return true;
           isPlaying = true;
           master.gain.cancelScheduledValues(ctx.currentTime);
-          master.gain.setTargetAtTime(0.72, ctx.currentTime, 0.35);
+          master.gain.setTargetAtTime(0.75, ctx.currentTime, 0.25);
           scheduleNext();
           return true;
         }
@@ -1368,9 +1429,11 @@
         function stop() {
           isPlaying = false;
           clearTimeout(stepTimer);
+          subTimers.forEach(clearTimeout);
+          subTimers = [];
           if (ctx && master) {
             master.gain.cancelScheduledValues(ctx.currentTime);
-            master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.25);
+            master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.22);
           }
         }
 
@@ -1389,13 +1452,13 @@
 
       function syncMusicUI(on) {
         musicFab.classList.toggle('playing', on);
-        musicLabel.textContent = on ? '禅乐中' : '禅乐';
+        musicLabel.textContent = on ? '高山流水 ♪' : '高山流水';
       }
 
       musicFab.addEventListener('click', function () {
         const on = ZenMusic.toggle();
         syncMusicUI(on);
-        showToast(on ? '已开启东方五声禅意配乐' : '已暂停背景音乐');
+        showToast(on ? '正在播放古筝《高山流水》' : '已暂停背景音乐');
       });
 
       document.addEventListener('visibilitychange', function () {
