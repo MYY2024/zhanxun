@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>平常心象 · 庞学平书法作品展｜邀请函</title>
-  <meta name="description" content="2026.12.15–2027.01.15｜洛阳·白马寺释源美术馆｜12月15日上午09:45洒净开幕，恭候莅临。" />
+  <meta name="description" content="2026.12.15–2027.01.15｜洛阳·白马寺释源美术馆｜12月19日（星期六）上午09:30洒净开幕，恭候莅临。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://myy2024.github.io/zhanxun/" />
   <meta property="og:title" content="平常心象 · 庞学平书法作品展｜邀请函" />
-  <meta property="og:description" content="2026.12.15–2027.01.15｜洛阳·白马寺释源美术馆｜12月15日上午09:45洒净开幕，恭候莅临。" />
+  <meta property="og:description" content="2026.12.15–2027.01.15｜洛阳·白马寺释源美术馆｜12月19日（星期六）上午09:30洒净开幕，恭候莅临。" />
   <meta property="og:image" content="https://myy2024.github.io/zhanxun/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="平常心象 · 庞学平书法作品展｜邀请函" />
-  <meta name="twitter:description" content="2026.12.15–2027.01.15｜洛阳·白马寺释源美术馆｜12月15日上午09:45洒净开幕，恭候莅临。" />
+  <meta name="twitter:description" content="2026.12.15–2027.01.15｜洛阳·白马寺释源美术馆｜12月19日（星期六）上午09:30洒净开幕，恭候莅临。" />
   <meta name="twitter:image" content="https://myy2024.github.io/zhanxun/og-cover.jpg" />
   <meta name="theme-color" content="#FAF8F3" />
   <style>
@@ -957,8 +957,8 @@
             <span id="statusText">诚邀莅临</span>
           </span>
         </div>
-        <div class="opening-time">2026年12月15日 上午 09:45</div>
-        <p class="opening-sub">周二 · 洛阳白马寺释源美术馆</p>
+        <div class="opening-time">2026年12月19日 上午 09:30</div>
+        <p class="opening-sub">星期六 · 洛阳白马寺释源美术馆</p>
         <button type="button" class="btn btn-outline" id="btnCalendar">
           <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
@@ -998,7 +998,7 @@
         </li>
         <li class="info-item">
           <span class="info-key">洒净开幕</span>
-          <span class="info-val">2026.12.15 上午09:45</span>
+          <span class="info-val">2026.12.19（星期六）上午09:30</span>
         </li>
       </ul>
 
@@ -1559,7 +1559,7 @@
       // 1. 洒净开幕动态状态计算
       function updateStatus() {
         const now = new Date();
-        const opening = new Date('2026-12-15T09:45:00+08:00');
+        const opening = new Date('2026-12-19T09:30:00+08:00');
         const end = new Date('2027-01-15T23:59:59+08:00');
         const el = document.getElementById('statusText');
         if (!el || isNaN(opening.getTime())) return;
@@ -1583,13 +1583,13 @@
           'PRODID:-//Shiyuan Art Museum//Exhibition Invitation//CN',
           'CALSCALE:GREGORIAN',
           'BEGIN:VEVENT',
-          'UID:pingchang-xinxiang-20261215@zhanxun',
-          'DTSTAMP:20261208T120000Z',
-          'DTSTART;TZID=Asia/Shanghai:20261215T094500',
-          'DTEND;TZID=Asia/Shanghai:20261215T113000',
+          'UID:pingchang-xinxiang-20261219@zhanxun',
+          'DTSTAMP:20261210T064500Z',
+          'DTSTART;TZID=Asia/Shanghai:20261219T093000',
+          'DTEND;TZID=Asia/Shanghai:20261219T113000',
           'SUMMARY:平常心象 · 庞学平书法作品展（洒净开幕）',
           'LOCATION:洛阳·白马寺释源美术馆',
-          'DESCRIPTION:主办单位：白马寺佛教文化研究会\\n承办单位：白马寺释源美术馆\\n展览时间：2026.12.15–2027.01.15\\n洒净开幕：2026.12.15 上午09:45，恭候莅临。',
+          'DESCRIPTION:主办单位：白马寺佛教文化研究会\\n承办单位：白马寺释源美术馆\\n展览时间：2026.12.15–2027.01.15\\n洒净开幕：2026.12.19（星期六）上午09:30，恭候莅临。',
           'END:VEVENT',
           'END:VCALENDAR'
         ].join('\r\n');
@@ -1674,7 +1674,7 @@
           '主办单位：白马寺佛教文化研究会',
           '承办单位：白马寺释源美术馆',
           '展览时间：2026.12.15–2027.01.15',
-          '洒净开幕：2026.12.15 上午09:45',
+          '洒净开幕：2026.12.19（星期六）上午09:30',
           '展览地点：洛阳 · 白马寺释源美术馆',
           '一纸墨韵，自在平常，恭候莅临！'
         ];
@@ -1740,7 +1740,7 @@
 
           ctx.fillStyle = '#D97719';
           ctx.font = '500 25px "PingFang SC", "Microsoft YaHei", sans-serif';
-          ctx.fillText('洒净开幕：2026.12.15 上午 09:45', pad, baseY + 122);
+          ctx.fillText('洒净开幕：2026.12.19（星期六）上午 09:30', pad, baseY + 122);
 
           const sealW = 196;
           const sealH = 56;
@@ -1780,7 +1780,7 @@
           try {
             await navigator.share({
               title: '平常心象 · 庞学平书法作品展｜邀请函',
-              text: '2026.12.15–2027.01.15｜洛阳·白马寺释源美术馆｜12月15日上午09:45洒净开幕，恭候莅临。',
+              text: '2026.12.15–2027.01.15｜洛阳·白马寺释源美术馆｜12月19日（星期六）上午09:30洒净开幕，恭候莅临。',
               url: window.location.href
             });
             return;
