@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>平常心象 · 庞学平书法作品展｜网上展厅</title>
-<meta name="description" content="洛阳 · 白马寺 / 藏经阁 / 释源美术馆｜2026.12.19–2027.01.15｜现场实拍与63幅书法原作高清鉴赏。" />
+<meta name="description" content="洛阳 · 白马寺 / 藏经阁 / 释源美术馆｜2026.12.19–2027.01.15｜现场图片与63幅书法原作高清鉴赏。" />
 <meta property="og:title" content="平常心象 · 庞学平书法作品展｜网上展厅" />
-<meta property="og:description" content="洛阳 · 白马寺 / 藏经阁 / 释源美术馆｜现场实拍与63幅书法原作高清鉴赏。" />
+<meta property="og:description" content="洛阳 · 白马寺 / 藏经阁 / 释源美术馆｜现场图片与63幅书法原作高清鉴赏。" />
 <meta property="og:image" content="https://myy2024.github.io/zhanxun/og-cover.jpg" />
 <meta name="theme-color" content="#FAF7F0" />
 <style>
@@ -204,7 +204,7 @@
   .sec-title::before { content: ""; width: 4px; height: 22px; background: var(--orange); border-radius: 2px; }
   .sec-sub { font-size: 13px; color: var(--ink-3); letter-spacing: 0.08em; }
 
-  /* ============ 4. 现场实拍横滑长廊 ============ */
+  /* ============ 4. 现场图片横滑长廊 ============ */
   .real-rail {
     display: flex; gap: 16px; overflow-x: auto; padding-bottom: 10px;
     scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
@@ -380,7 +380,7 @@
         <span class="val">洛阳 · 白马寺 / 藏经阁 / 释源美术馆</span><span class="lbl">展览地点</span>
       </div>
       <button type="button" class="cover-enter-btn" id="btnStart">进入网上展厅</button>
-      <div class="cover-foot-note">28 组美术馆现场实拍 · 全部 63 幅原作高清滑动鉴赏</div>
+      <div class="cover-foot-note">27 组美术馆现场图片 · 全部 63 幅原作高清滑动鉴赏</div>
     </div>
   </div>
 </header>
@@ -392,15 +392,15 @@
     <span class="nav-seal">釋源美術館</span>
   </div>
   <div class="nav-links">
-    <a href="#secReal">现场实拍</a>
+    <a href="#secReal">现场图片</a>
     <a href="#secWorks">全部作品（63）</a>
   </div>
 </nav>
 
-<!-- 3. 释源美术馆现场实拍 -->
+<!-- 3. 释源美术馆现场图片 -->
 <section class="wrap" id="secReal">
   <div class="sec-head">
-    <h2 class="sec-title">美术馆现场实拍</h2>
+    <h2 class="sec-title">美术馆现场图片</h2>
     <span class="sec-sub">左右滑动浏览 · 点击放大细看</span>
   </div>
   <div class="real-rail" id="realRail"></div>
@@ -438,7 +438,6 @@
   <div class="v-tip">左右滑动切换 · 双击或双指放大细看笔墨</div>
   <div class="v-bot">
     <button type="button" class="v-btn" id="vPrev">← 上一幅</button>
-    <button type="button" class="v-btn accent" id="vToggleReal" hidden>⇄ 看现场实拍</button>
     <button type="button" class="v-btn" id="vZoomOut">－</button>
     <button type="button" class="v-btn" id="vReset">100%</button>
     <button type="button" class="v-btn" id="vZoomIn">＋</button>
@@ -486,7 +485,7 @@
     document.getElementById('secReal').scrollIntoView({ behavior: 'smooth' });
   };
 
-  // 渲染现场实拍长廊
+  // 渲染现场图片长廊
   const realRail = document.getElementById('realRail');
   realPhotos.forEach((p, idx) => {
     const el = document.createElement('div');
@@ -523,11 +522,9 @@
     worksCount.textContent = `当前显示 ${filteredWorks.length} 幅 · 点击可全屏左右滑动与 5 倍放大`;
     worksGrid.innerHTML = '';
     filteredWorks.forEach((w, idx) => {
-      const reals = workToReal[String(w.n)] || [];
       const card = document.createElement('article');
       card.className = 'work-card';
       card.innerHTML = `
-        ${reals.length ? '<span class="real-tag">含实拍</span>' : ''}
         <div class="work-frame"><img src="./assets/${w.img}" alt="${w.title}" loading="lazy" /></div>
         <div class="work-info">
           <div class="work-name">${w.title}</div>
@@ -546,8 +543,7 @@
   const viewer = document.getElementById('viewer');
   const vImg = document.getElementById('vImg');
   const vStage = document.getElementById('vStage');
-  const vToggleReal = document.getElementById('vToggleReal');
-  let vMode = 'work', vIdx = 0, vScale = 1, vTx = 0, vTy = 0, vShowingReal = false, vRealSubIdx = 0;
+  let vMode = 'work', vIdx = 0, vScale = 1, vTx = 0, vTy = 0;
 
   function applyTransform() {
     vImg.style.transform = `translate(${vTx}px, ${vTy}px) scale(${vScale})`;
@@ -556,7 +552,7 @@
   function resetZoom() { vScale = 1; vTx = 0; vTy = 0; applyTransform(); }
 
   function openViewer(mode, idx) {
-    vMode = mode; vIdx = idx; vShowingReal = false; vRealSubIdx = 0;
+    vMode = mode; vIdx = idx;
     loadViewer();
     viewer.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -570,39 +566,21 @@
     vImg.style.opacity = '0.35';
     if (vMode === 'work') {
       const w = filteredWorks[vIdx];
-      const reals = workToReal[String(w.n)] || [];
-      vToggleReal.hidden = !reals.length;
-      if (vShowingReal && reals.length) {
-        const rp = reals[vRealSubIdx % reals.length];
-        vImg.src = rp.src;
-        document.getElementById('vTitle').textContent = w.title + '（现场实拍）';
-        document.getElementById('vSub').textContent = `${rp.label} ｜ ${vIdx + 1} / ${filteredWorks.length}`;
-        vToggleReal.textContent = '⇄ 切回高清原作';
-      } else {
-        vImg.src = './assets/' + w.full;
-        document.getElementById('vTitle').textContent = w.title;
-        document.getElementById('vSub').textContent = `${w.style} ｜ ${w.size} ｜ ${vIdx + 1} / ${filteredWorks.length}`;
-        vToggleReal.textContent = '⇄ 看现场实拍';
-      }
+      vImg.src = './assets/' + w.full;
+      document.getElementById('vTitle').textContent = w.title;
+      document.getElementById('vSub').textContent = `${w.style} ｜ ${w.size} ｜ ${vIdx + 1} / ${filteredWorks.length}`;
     } else {
-      vToggleReal.hidden = true;
       const p = realPhotos[vIdx];
       vImg.src = p.src;
       document.getElementById('vTitle').textContent = p.title;
-      document.getElementById('vSub').textContent = `白马寺释源美术馆现场实拍 ｜ ${vIdx + 1} / ${realPhotos.length}`;
+      document.getElementById('vSub').textContent = `白马寺释源美术馆现场图片 ｜ ${vIdx + 1} / ${realPhotos.length}`;
     }
   }
   vImg.onload = () => { vImg.style.opacity = '1'; };
 
-  vToggleReal.onclick = () => {
-    vShowingReal = !vShowingReal;
-    loadViewer();
-  };
-
   function stepViewer(d) {
     const len = vMode === 'work' ? filteredWorks.length : realPhotos.length;
     vIdx = (vIdx + d + len) % len;
-    vShowingReal = false;
     loadViewer();
   }
 
