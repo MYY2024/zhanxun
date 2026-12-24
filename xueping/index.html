@@ -151,40 +151,68 @@
   @media (max-width: 780px) {
     .cover {
       flex-direction: column; justify-content: flex-start; min-height: 100svh;
-      width: 100vw; max-width: 100%; background: #14110e;
+      width: 100%; max-width: 100%; background: var(--paper); color: var(--ink);
     }
-    /* 手机端上半部独立 4:3 完整展示三张实景大片，contain 保证 100% 完整零裁切 */
+    /* 手机端上半部宽幅实景，下缘以水墨宣纸羽化无缝溶入纸面，彻底告别黑底割裂 */
     .cover-media {
-      position: relative; width: 100%; aspect-ratio: 4 / 3; flex-shrink: 0;
-      background: #14110e;
+      position: relative; width: 100%; height: clamp(340px, 54svh, 460px); flex-shrink: 0;
+      background: var(--paper);
     }
     .cover-media .cover-bg {
-      background-size: contain !important; background-position: center center !important;
+      background-size: cover !important;
       animation-duration: 13.5s;
     }
+    .cover-media .cover-bg-1 { background-position: 44% 34% !important; }
+    .cover-media .cover-bg-2 { background-position: 50% 30% !important; }
+    .cover-media .cover-bg-3 { background-position: 28% 40% !important; }
     .cover-scrim {
-      position: absolute; left: 0; right: 0; bottom: 0; top: 68%;
-      background: linear-gradient(180deg, transparent 0%, rgba(20,17,14,0.72) 72%, #14110e 100%);
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(250, 247, 240, 0.00) 0%,
+        rgba(250, 247, 240, 0.00) 42%,
+        rgba(250, 247, 240, 0.38) 64%,
+        rgba(250, 247, 240, 0.86) 83%,
+        #FAF7F0 98%,
+        #FAF7F0 100%
+      );
       pointer-events: none;
     }
+    /* 文字轻盈上探进入照片羽化区，图文真正融为一体 */
     .cover-panel {
       width: 100%; max-width: 100%; flex: 1;
-      padding: 8px 18px max(22px, env(safe-area-inset-bottom));
+      margin-top: -116px; z-index: 3;
+      padding: 0 22px max(24px, env(safe-area-inset-bottom));
       justify-content: space-between;
     }
     .cover-top { display: none; }
     .cover-title-stage {
-      justify-content: center; margin: 6px 0 12px;
+      justify-content: center; align-items: flex-start;
+      gap: 14px; margin: 0 0 18px;
     }
-    .cover-title-v { font-size: clamp(40px, 10.5vw, 54px); }
-    .cover-sub-bar { font-size: clamp(15px, 4vw, 19px); padding: 12px 7px 9px; }
-    .cover-bottom { gap: 12px; padding-top: 14px; }
+    .cover-title-v {
+      font-size: clamp(46px, 12vw, 60px);
+      color: #1C1A17;
+      text-shadow: 0 0 22px rgba(250, 247, 240, 0.98), 0 0 10px rgba(250, 247, 240, 0.95);
+    }
+    .cover-sub-bar {
+      font-size: clamp(16px, 4.2vw, 20px); padding: 14px 8px 11px;
+      box-shadow: 0 8px 22px rgba(217, 119, 25, 0.28);
+    }
+    .cover-bottom {
+      gap: 14px; padding-top: 16px;
+      border-top: 1px solid rgba(28, 26, 23, 0.12);
+    }
     .cover-info {
-      grid-template-columns: 1fr auto; gap: 5px 10px;
-      font-size: 12.5px; letter-spacing: 0.04em;
+      grid-template-columns: 1fr auto; gap: 6px 12px;
+      font-size: 13px; letter-spacing: 0.05em; color: var(--ink-2);
     }
-    .cover-info .lbl { font-size: 11.5px; white-space: nowrap; }
-    .cover-foot-note { font-size: 11.5px; letter-spacing: 0.06em; }
+    .cover-info .lbl { color: #8C6D46; font-size: 12px; white-space: nowrap; }
+    .cover-info .val { color: var(--ink); font-weight: 500; }
+    .cover-enter-btn {
+      box-shadow: 0 10px 24px rgba(217, 119, 25, 0.30);
+    }
+    .cover-foot-note { font-size: 12px; color: var(--ink-3); letter-spacing: 0.08em; }
   }
 
   /* 右上角悬浮配乐开关 */
